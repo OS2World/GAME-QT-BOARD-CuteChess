@@ -16,6 +16,7 @@
     along with Cute Chess.  If not, see <http://www.gnu.org/licenses/>.
 */
 
+#include "os2keys.h"
 #include "cutechessapp.h"
 
 #include <QLoggingCategory>
@@ -43,6 +44,7 @@ int main(int argc, char* argv[])
 	QLoggingCategory::defaultCategory()->setEnabled(QtDebugMsg, true);
 
 	CuteChessApplication app(argc, argv);
+	new Os2Keys(&app);
 
 	QTranslator translator;
 	if (translator.load(QLocale(), "cutechess", "_", "translations", ".qm"))

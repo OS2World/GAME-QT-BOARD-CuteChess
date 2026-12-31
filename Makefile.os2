@@ -1,0 +1,786 @@
+# Qt 6 build for OS/2 and ArcaOS (needs gcc-c++, make and qt6-qtbase-devel).
+# A plain Makefile: qmake cannot parse the include paths of this GCC.
+SHELL = /@unixroot/usr/bin/sh
+export SHELL
+QT = /@unixroot/usr/lib/qt6
+CXXFLAGS = -Iprojects/lib/3rdparty/fathom/src -Iprojects/lib/components/json/src -DLIB_EXPORT= -DCUTECHESS_VERSION=\"1.5.1\" $(EXTRAINC) -std=c++17 -O2 -Zomf -march=i686 -mstackrealign -DQT_NO_IPV6 -DQT_NO_DEBUG \
+           -I. -I$(QT)/include -I$(QT)/include/QtPrintSupport -I$(QT)/include/QtSvg -I$(QT)/include/QtConcurrent -I$(QT)/include/QtWidgets -I$(QT)/include/QtGui -I$(QT)/include/QtCore \
+           -Iprojects/gui/3rdparty/modeltest -Iprojects/gui/3rdparty/qcustomplot -Iprojects/gui/components/pgnhighlighter/src -Iprojects/gui/src -Iprojects/gui/src/boardview -Iprojects/lib/components/json/src -Iprojects/lib/src -Iprojects/lib/src/board
+LDFLAGS = -Zomf -Zstack 0x2000 -Zhigh-mem -Zlinker "DISABLE 1121" -Zlinker /PM:PM -Zno-fork
+LIBS = $(EXTRALIB) -L$(QT)/lib -lQt6PrintSupport_dll -lQt6Svg_dll -lQt6Concurrent_dll -lQt6Widgets_dll -lQt6Gui_dll -lQt6Core_dll -lpthread -lcx
+OBJS = pgnhighlighter.obj boardfactory.obj twokingseachboard.obj placementboard.obj oukboard.obj makrukboard.obj courierboard.obj atomicboard.obj knightrelayboard.obj jesonmorboard.obj antiboard.obj dobutsushogiboard.obj chessgiboard.obj knightmateboard.obj coregalboard.obj rifleboard.obj suicideboard.obj hordeboard.obj kingofthehillboard.obj codrusboard.obj seirawanboard.obj loopboard.obj racingkingsboard.obj losalamosboard.obj extinctionboard.obj capablancaboard.obj side.obj aiwokboard.obj modernboard.obj frcboard.obj embassyboard.obj grandboard.obj westernzobrist.obj crazyhouseboard.obj euroshogiboard.obj standardboard.obj minishogiboard.obj berolinaboard.obj connectboard.obj andernachboard.obj square.obj gothicboard.obj caparandomboard.obj gustavboard.obj janusboard.obj aseanboard.obj shogiboard.obj chancellorboard.obj pocketknightboard.obj shatranjboard.obj threekingsboard.obj checklessboard.obj restrictedmoveboard.obj result.obj boardtransition.obj westernboard.obj sittuyinboard.obj gridboard.obj judkinsshogiboard.obj giveawayboard.obj losersboard.obj ncheckboard.obj gryphonboard.obj syzygytablebase.obj zobrist.obj board.obj genericmove.obj hoppelpoppelboard.obj almostboard.obj amazonboard.obj chigorinboard.obj enginetextoption.obj openingsuite.obj econode.obj gamemanager.obj roundrobintournament.obj engineoption.obj elo.obj humanplayer.obj tournamentpair.obj chessplayer.obj enginemanager.obj knockouttournament.obj moveevaluation.obj playerbuilder.obj epdrecord.obj enginecombooption.obj enginebuttonoption.obj worker.obj pgnstream.obj pyramidtournament.obj mersenne.obj enginespinoption.obj pgngame.obj engineconfiguration.obj tournament.obj pgngameentry.obj xboardengine.obj timecontrol.obj engineoptionfactory.obj tournamentfactory.obj humanbuilder.obj chessgame.obj openingbook.obj enginefactory.obj gauntlettournament.obj gameadjudicator.obj pgngamefilter.obj uciengine.obj enginecheckoption.obj sprt.obj chessengine.obj polyglotbook.obj enginebuilder.obj tournamentplayer.obj jsonparser.obj jsonserializer.obj graphicspiece.obj boardview.obj boardscene.obj graphicsboard.obj graphicspiecereserve.obj piecechooser.obj mainwindow.obj gameviewer.obj engineconfigurationdlg.obj gamewall.obj engineconfigurationmodel.obj gamedatabasedlg.obj importprogressdlg.obj evalhistory.obj pgntoken.obj engineoptionmodel.obj stringvalidator.obj gamerepetitionspinbox.obj newgamedlg.obj threadedtask.obj tournamentresultsdlg.obj settingsdlg.obj enginemanagementwidget.obj engineconfigproxymodel.obj engineselectiondlg.obj pgntagsmodel.obj gamedatabasesearchdlg.obj evalwidget.obj main.obj gametabbar.obj pgngameentrymodel.obj pgndatabasemodel.obj movenumbertoken.obj newtournamentdialog.obj engineoptiondelegate.obj movetoken.obj autoverticalscroller.obj movecommenttoken.obj tilelayout.obj movelist.obj chessclock.obj gamesettingswidget.obj cutechessapp.obj plaintextlog.obj tournamentsettingswidget.obj gamedatabasemanager.obj pgndatabase.obj pathlineedit.obj pairtimecontroldlg.obj timecontroldlg.obj timecontrolwidget.obj pgnimporter.obj qcustomplot.obj moc_chessengine.obj moc_chessgame.obj moc_chessplayer.obj moc_enginemanager.obj moc_gamemanager.obj moc_gauntlettournament.obj moc_humanplayer.obj moc_knockouttournament.obj moc_pyramidtournament.obj moc_roundrobintournament.obj moc_tournament.obj moc_uciengine.obj moc_worker.obj moc_xboardengine.obj moc_autoverticalscroller.obj moc_chessclock.obj moc_cutechessapp.obj moc_engineconfigproxymodel.obj moc_engineconfigurationdlg.obj moc_engineconfigurationmodel.obj moc_enginemanagementwidget.obj moc_engineoptiondelegate.obj moc_engineoptionmodel.obj moc_engineselectiondlg.obj moc_evalhistory.obj moc_evalwidget.obj moc_gamedatabasedlg.obj moc_gamedatabasemanager.obj moc_gamedatabasesearchdlg.obj moc_gamerepetitionspinbox.obj moc_gamesettingswidget.obj moc_gametabbar.obj moc_gameviewer.obj moc_gamewall.obj moc_importprogressdlg.obj moc_mainwindow.obj moc_movelist.obj moc_newgamedlg.obj moc_newtournamentdialog.obj moc_pairtimecontroldlg.obj moc_pathlineedit.obj moc_pgndatabase.obj moc_pgndatabasemodel.obj moc_pgngameentrymodel.obj moc_pgnimporter.obj moc_pgntagsmodel.obj moc_plaintextlog.obj moc_settingsdlg.obj moc_stringvalidator.obj moc_threadedtask.obj moc_tilelayout.obj moc_timecontroldlg.obj moc_timecontrolwidget.obj moc_tournamentresultsdlg.obj moc_tournamentsettingswidget.obj moc_boardscene.obj moc_boardview.obj moc_graphicspiece.obj moc_piecechooser.obj moc_qcustomplot.obj moc_pgnhighlighter.obj qrc_eco.obj qrc_chessboard.obj qrc_icons.obj tbprobe.obj
+
+cutechess.exe: $(OBJS)
+	g++ $(LDFLAGS) -o $@ $(OBJS) $(LIBS)
+
+.PHONY: qm
+qm:
+	@true
+
+%.obj: %.cpp
+	g++ $(CXXFLAGS) -c -o $@ $<
+
+boardfactory.obj: projects/lib/src/board/boardfactory.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/boardfactory.cpp
+
+twokingseachboard.obj: projects/lib/src/board/twokingseachboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/twokingseachboard.cpp
+
+placementboard.obj: projects/lib/src/board/placementboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/placementboard.cpp
+
+oukboard.obj: projects/lib/src/board/oukboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/oukboard.cpp
+
+makrukboard.obj: projects/lib/src/board/makrukboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/makrukboard.cpp
+
+courierboard.obj: projects/lib/src/board/courierboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/courierboard.cpp
+
+atomicboard.obj: projects/lib/src/board/atomicboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/atomicboard.cpp
+
+knightrelayboard.obj: projects/lib/src/board/knightrelayboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/knightrelayboard.cpp
+
+jesonmorboard.obj: projects/lib/src/board/jesonmorboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/jesonmorboard.cpp
+
+antiboard.obj: projects/lib/src/board/antiboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/antiboard.cpp
+
+dobutsushogiboard.obj: projects/lib/src/board/dobutsushogiboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/dobutsushogiboard.cpp
+
+chessgiboard.obj: projects/lib/src/board/chessgiboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/chessgiboard.cpp
+
+knightmateboard.obj: projects/lib/src/board/knightmateboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/knightmateboard.cpp
+
+coregalboard.obj: projects/lib/src/board/coregalboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/coregalboard.cpp
+
+rifleboard.obj: projects/lib/src/board/rifleboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/rifleboard.cpp
+
+suicideboard.obj: projects/lib/src/board/suicideboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/suicideboard.cpp
+
+hordeboard.obj: projects/lib/src/board/hordeboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/hordeboard.cpp
+
+kingofthehillboard.obj: projects/lib/src/board/kingofthehillboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/kingofthehillboard.cpp
+
+codrusboard.obj: projects/lib/src/board/codrusboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/codrusboard.cpp
+
+seirawanboard.obj: projects/lib/src/board/seirawanboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/seirawanboard.cpp
+
+loopboard.obj: projects/lib/src/board/loopboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/loopboard.cpp
+
+racingkingsboard.obj: projects/lib/src/board/racingkingsboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/racingkingsboard.cpp
+
+losalamosboard.obj: projects/lib/src/board/losalamosboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/losalamosboard.cpp
+
+extinctionboard.obj: projects/lib/src/board/extinctionboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/extinctionboard.cpp
+
+capablancaboard.obj: projects/lib/src/board/capablancaboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/capablancaboard.cpp
+
+side.obj: projects/lib/src/board/side.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/side.cpp
+
+aiwokboard.obj: projects/lib/src/board/aiwokboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/aiwokboard.cpp
+
+modernboard.obj: projects/lib/src/board/modernboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/modernboard.cpp
+
+frcboard.obj: projects/lib/src/board/frcboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/frcboard.cpp
+
+embassyboard.obj: projects/lib/src/board/embassyboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/embassyboard.cpp
+
+grandboard.obj: projects/lib/src/board/grandboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/grandboard.cpp
+
+westernzobrist.obj: projects/lib/src/board/westernzobrist.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/westernzobrist.cpp
+
+crazyhouseboard.obj: projects/lib/src/board/crazyhouseboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/crazyhouseboard.cpp
+
+euroshogiboard.obj: projects/lib/src/board/euroshogiboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/euroshogiboard.cpp
+
+standardboard.obj: projects/lib/src/board/standardboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/standardboard.cpp
+
+minishogiboard.obj: projects/lib/src/board/minishogiboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/minishogiboard.cpp
+
+berolinaboard.obj: projects/lib/src/board/berolinaboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/berolinaboard.cpp
+
+connectboard.obj: projects/lib/src/board/connectboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/connectboard.cpp
+
+andernachboard.obj: projects/lib/src/board/andernachboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/andernachboard.cpp
+
+square.obj: projects/lib/src/board/square.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/square.cpp
+
+gothicboard.obj: projects/lib/src/board/gothicboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/gothicboard.cpp
+
+caparandomboard.obj: projects/lib/src/board/caparandomboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/caparandomboard.cpp
+
+gustavboard.obj: projects/lib/src/board/gustavboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/gustavboard.cpp
+
+janusboard.obj: projects/lib/src/board/janusboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/janusboard.cpp
+
+aseanboard.obj: projects/lib/src/board/aseanboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/aseanboard.cpp
+
+shogiboard.obj: projects/lib/src/board/shogiboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/shogiboard.cpp
+
+chancellorboard.obj: projects/lib/src/board/chancellorboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/chancellorboard.cpp
+
+pocketknightboard.obj: projects/lib/src/board/pocketknightboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/pocketknightboard.cpp
+
+shatranjboard.obj: projects/lib/src/board/shatranjboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/shatranjboard.cpp
+
+threekingsboard.obj: projects/lib/src/board/threekingsboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/threekingsboard.cpp
+
+checklessboard.obj: projects/lib/src/board/checklessboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/checklessboard.cpp
+
+restrictedmoveboard.obj: projects/lib/src/board/restrictedmoveboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/restrictedmoveboard.cpp
+
+result.obj: projects/lib/src/board/result.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/result.cpp
+
+boardtransition.obj: projects/lib/src/board/boardtransition.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/boardtransition.cpp
+
+westernboard.obj: projects/lib/src/board/westernboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/westernboard.cpp
+
+sittuyinboard.obj: projects/lib/src/board/sittuyinboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/sittuyinboard.cpp
+
+gridboard.obj: projects/lib/src/board/gridboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/gridboard.cpp
+
+judkinsshogiboard.obj: projects/lib/src/board/judkinsshogiboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/judkinsshogiboard.cpp
+
+giveawayboard.obj: projects/lib/src/board/giveawayboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/giveawayboard.cpp
+
+losersboard.obj: projects/lib/src/board/losersboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/losersboard.cpp
+
+ncheckboard.obj: projects/lib/src/board/ncheckboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/ncheckboard.cpp
+
+gryphonboard.obj: projects/lib/src/board/gryphonboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/gryphonboard.cpp
+
+syzygytablebase.obj: projects/lib/src/board/syzygytablebase.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/syzygytablebase.cpp
+
+zobrist.obj: projects/lib/src/board/zobrist.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/zobrist.cpp
+
+board.obj: projects/lib/src/board/board.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/board.cpp
+
+genericmove.obj: projects/lib/src/board/genericmove.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/genericmove.cpp
+
+hoppelpoppelboard.obj: projects/lib/src/board/hoppelpoppelboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/hoppelpoppelboard.cpp
+
+almostboard.obj: projects/lib/src/board/almostboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/almostboard.cpp
+
+amazonboard.obj: projects/lib/src/board/amazonboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/amazonboard.cpp
+
+chigorinboard.obj: projects/lib/src/board/chigorinboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/board/chigorinboard.cpp
+
+enginetextoption.obj: projects/lib/src/enginetextoption.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/enginetextoption.cpp
+
+openingsuite.obj: projects/lib/src/openingsuite.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/openingsuite.cpp
+
+econode.obj: projects/lib/src/econode.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/econode.cpp
+
+gamemanager.obj: projects/lib/src/gamemanager.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h gamemanager.moc
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/gamemanager.cpp
+
+roundrobintournament.obj: projects/lib/src/roundrobintournament.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/roundrobintournament.cpp
+
+engineoption.obj: projects/lib/src/engineoption.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/engineoption.cpp
+
+elo.obj: projects/lib/src/elo.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/elo.cpp
+
+humanplayer.obj: projects/lib/src/humanplayer.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/humanplayer.cpp
+
+tournamentpair.obj: projects/lib/src/tournamentpair.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/tournamentpair.cpp
+
+chessplayer.obj: projects/lib/src/chessplayer.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/chessplayer.cpp
+
+enginemanager.obj: projects/lib/src/enginemanager.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/enginemanager.cpp
+
+knockouttournament.obj: projects/lib/src/knockouttournament.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/knockouttournament.cpp
+
+moveevaluation.obj: projects/lib/src/moveevaluation.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/moveevaluation.cpp
+
+playerbuilder.obj: projects/lib/src/playerbuilder.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/playerbuilder.cpp
+
+epdrecord.obj: projects/lib/src/epdrecord.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/epdrecord.cpp
+
+enginecombooption.obj: projects/lib/src/enginecombooption.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/enginecombooption.cpp
+
+enginebuttonoption.obj: projects/lib/src/enginebuttonoption.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/enginebuttonoption.cpp
+
+worker.obj: projects/lib/src/worker.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/worker.cpp
+
+pgnstream.obj: projects/lib/src/pgnstream.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/pgnstream.cpp
+
+pyramidtournament.obj: projects/lib/src/pyramidtournament.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/pyramidtournament.cpp
+
+mersenne.obj: projects/lib/src/mersenne.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/mersenne.cpp
+
+enginespinoption.obj: projects/lib/src/enginespinoption.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/enginespinoption.cpp
+
+pgngame.obj: projects/lib/src/pgngame.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/pgngame.cpp
+
+engineconfiguration.obj: projects/lib/src/engineconfiguration.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/engineconfiguration.cpp
+
+tournament.obj: projects/lib/src/tournament.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/tournament.cpp
+
+pgngameentry.obj: projects/lib/src/pgngameentry.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/pgngameentry.cpp
+
+xboardengine.obj: projects/lib/src/xboardengine.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/xboardengine.cpp
+
+timecontrol.obj: projects/lib/src/timecontrol.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/timecontrol.cpp
+
+engineoptionfactory.obj: projects/lib/src/engineoptionfactory.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/engineoptionfactory.cpp
+
+tournamentfactory.obj: projects/lib/src/tournamentfactory.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/tournamentfactory.cpp
+
+humanbuilder.obj: projects/lib/src/humanbuilder.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/humanbuilder.cpp
+
+chessgame.obj: projects/lib/src/chessgame.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/chessgame.cpp
+
+openingbook.obj: projects/lib/src/openingbook.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/openingbook.cpp
+
+enginefactory.obj: projects/lib/src/enginefactory.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/enginefactory.cpp
+
+gauntlettournament.obj: projects/lib/src/gauntlettournament.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/gauntlettournament.cpp
+
+gameadjudicator.obj: projects/lib/src/gameadjudicator.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/gameadjudicator.cpp
+
+pgngamefilter.obj: projects/lib/src/pgngamefilter.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/pgngamefilter.cpp
+
+uciengine.obj: projects/lib/src/uciengine.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/uciengine.cpp
+
+enginecheckoption.obj: projects/lib/src/enginecheckoption.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/enginecheckoption.cpp
+
+sprt.obj: projects/lib/src/sprt.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/sprt.cpp
+
+chessengine.obj: projects/lib/src/chessengine.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/chessengine.cpp
+
+polyglotbook.obj: projects/lib/src/polyglotbook.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/polyglotbook.cpp
+
+enginebuilder.obj: projects/lib/src/enginebuilder.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/enginebuilder.cpp
+
+tournamentplayer.obj: projects/lib/src/tournamentplayer.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/src/tournamentplayer.cpp
+
+jsonparser.obj: projects/lib/components/json/src/jsonparser.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/components/json/src/jsonparser.cpp
+
+jsonserializer.obj: projects/lib/components/json/src/jsonserializer.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/lib/components/json/src/jsonserializer.cpp
+
+graphicspiece.obj: projects/gui/src/boardview/graphicspiece.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/src/boardview/graphicspiece.cpp
+
+boardview.obj: projects/gui/src/boardview/boardview.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/src/boardview/boardview.cpp
+
+boardscene.obj: projects/gui/src/boardview/boardscene.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/src/boardview/boardscene.cpp
+
+graphicsboard.obj: projects/gui/src/boardview/graphicsboard.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/src/boardview/graphicsboard.cpp
+
+graphicspiecereserve.obj: projects/gui/src/boardview/graphicspiecereserve.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/src/boardview/graphicspiecereserve.cpp
+
+piecechooser.obj: projects/gui/src/boardview/piecechooser.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/src/boardview/piecechooser.cpp
+
+mainwindow.obj: projects/gui/src/mainwindow.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/src/mainwindow.cpp
+
+gameviewer.obj: projects/gui/src/gameviewer.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/src/gameviewer.cpp
+
+engineconfigurationdlg.obj: projects/gui/src/engineconfigurationdlg.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/src/engineconfigurationdlg.cpp
+
+gamewall.obj: projects/gui/src/gamewall.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h gamewall.moc
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/src/gamewall.cpp
+
+engineconfigurationmodel.obj: projects/gui/src/engineconfigurationmodel.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/src/engineconfigurationmodel.cpp
+
+gamedatabasedlg.obj: projects/gui/src/gamedatabasedlg.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h gamedatabasedlg.moc
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/src/gamedatabasedlg.cpp
+
+importprogressdlg.obj: projects/gui/src/importprogressdlg.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/src/importprogressdlg.cpp
+
+evalhistory.obj: projects/gui/src/evalhistory.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/src/evalhistory.cpp
+
+pgntoken.obj: projects/gui/src/pgntoken.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/src/pgntoken.cpp
+
+engineoptionmodel.obj: projects/gui/src/engineoptionmodel.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/src/engineoptionmodel.cpp
+
+stringvalidator.obj: projects/gui/src/stringvalidator.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/src/stringvalidator.cpp
+
+gamerepetitionspinbox.obj: projects/gui/src/gamerepetitionspinbox.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/src/gamerepetitionspinbox.cpp
+
+newgamedlg.obj: projects/gui/src/newgamedlg.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/src/newgamedlg.cpp
+
+threadedtask.obj: projects/gui/src/threadedtask.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/src/threadedtask.cpp
+
+tournamentresultsdlg.obj: projects/gui/src/tournamentresultsdlg.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/src/tournamentresultsdlg.cpp
+
+settingsdlg.obj: projects/gui/src/settingsdlg.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/src/settingsdlg.cpp
+
+enginemanagementwidget.obj: projects/gui/src/enginemanagementwidget.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/src/enginemanagementwidget.cpp
+
+engineconfigproxymodel.obj: projects/gui/src/engineconfigproxymodel.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/src/engineconfigproxymodel.cpp
+
+engineselectiondlg.obj: projects/gui/src/engineselectiondlg.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/src/engineselectiondlg.cpp
+
+pgntagsmodel.obj: projects/gui/src/pgntagsmodel.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/src/pgntagsmodel.cpp
+
+gamedatabasesearchdlg.obj: projects/gui/src/gamedatabasesearchdlg.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/src/gamedatabasesearchdlg.cpp
+
+evalwidget.obj: projects/gui/src/evalwidget.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/src/evalwidget.cpp
+
+main.obj: projects/gui/src/main.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/src/main.cpp
+
+gametabbar.obj: projects/gui/src/gametabbar.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/src/gametabbar.cpp
+
+pgngameentrymodel.obj: projects/gui/src/pgngameentrymodel.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/src/pgngameentrymodel.cpp
+
+pgndatabasemodel.obj: projects/gui/src/pgndatabasemodel.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/src/pgndatabasemodel.cpp
+
+movenumbertoken.obj: projects/gui/src/movenumbertoken.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/src/movenumbertoken.cpp
+
+newtournamentdialog.obj: projects/gui/src/newtournamentdialog.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/src/newtournamentdialog.cpp
+
+engineoptiondelegate.obj: projects/gui/src/engineoptiondelegate.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/src/engineoptiondelegate.cpp
+
+movetoken.obj: projects/gui/src/movetoken.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/src/movetoken.cpp
+
+autoverticalscroller.obj: projects/gui/src/autoverticalscroller.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/src/autoverticalscroller.cpp
+
+movecommenttoken.obj: projects/gui/src/movecommenttoken.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/src/movecommenttoken.cpp
+
+tilelayout.obj: projects/gui/src/tilelayout.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/src/tilelayout.cpp
+
+movelist.obj: projects/gui/src/movelist.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/src/movelist.cpp
+
+chessclock.obj: projects/gui/src/chessclock.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/src/chessclock.cpp
+
+gamesettingswidget.obj: projects/gui/src/gamesettingswidget.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/src/gamesettingswidget.cpp
+
+cutechessapp.obj: projects/gui/src/cutechessapp.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/src/cutechessapp.cpp
+
+plaintextlog.obj: projects/gui/src/plaintextlog.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/src/plaintextlog.cpp
+
+tournamentsettingswidget.obj: projects/gui/src/tournamentsettingswidget.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/src/tournamentsettingswidget.cpp
+
+gamedatabasemanager.obj: projects/gui/src/gamedatabasemanager.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/src/gamedatabasemanager.cpp
+
+pgndatabase.obj: projects/gui/src/pgndatabase.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/src/pgndatabase.cpp
+
+pathlineedit.obj: projects/gui/src/pathlineedit.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/src/pathlineedit.cpp
+
+pairtimecontroldlg.obj: projects/gui/src/pairtimecontroldlg.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/src/pairtimecontroldlg.cpp
+
+timecontroldlg.obj: projects/gui/src/timecontroldlg.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/src/timecontroldlg.cpp
+
+timecontrolwidget.obj: projects/gui/src/timecontrolwidget.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/src/timecontrolwidget.cpp
+
+pgnimporter.obj: projects/gui/src/pgnimporter.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/src/pgnimporter.cpp
+
+qcustomplot.obj: projects/gui/3rdparty/qcustomplot/qcustomplot.cpp ui_settingsdlg.h ui_engineconfigdlg.h ui_pairtimecontroldlg.h ui_timecontroldlg.h ui_timecontrolwidget.h ui_engineselectiondlg.h ui_importprogressdlg.h ui_gamedatabasesearchdlg.h ui_tournamentsettingswidget.h ui_enginemanagementwidget.h ui_newgamedlg.h ui_gamedatabasedlg.h ui_gamesettingswidget.h ui_newtournamentdlg.h
+	g++ $(CXXFLAGS) -c -o $@ projects/gui/3rdparty/qcustomplot/qcustomplot.cpp
+
+gamemanager.moc: projects/lib/src/gamemanager.cpp
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+gamewall.moc: projects/gui/src/gamewall.cpp
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+gamedatabasedlg.moc: projects/gui/src/gamedatabasedlg.cpp
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_chessengine.cpp: projects/lib/src/chessengine.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_chessgame.cpp: projects/lib/src/chessgame.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_chessplayer.cpp: projects/lib/src/chessplayer.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_enginemanager.cpp: projects/lib/src/enginemanager.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_engineprocess_win.cpp: projects/lib/src/engineprocess_win.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_gamemanager.cpp: projects/lib/src/gamemanager.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_gauntlettournament.cpp: projects/lib/src/gauntlettournament.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_humanplayer.cpp: projects/lib/src/humanplayer.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_knockouttournament.cpp: projects/lib/src/knockouttournament.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_pipereader_win.cpp: projects/lib/src/pipereader_win.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_pyramidtournament.cpp: projects/lib/src/pyramidtournament.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_roundrobintournament.cpp: projects/lib/src/roundrobintournament.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_tournament.cpp: projects/lib/src/tournament.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_uciengine.cpp: projects/lib/src/uciengine.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_worker.cpp: projects/lib/src/worker.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_xboardengine.cpp: projects/lib/src/xboardengine.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_autoverticalscroller.cpp: projects/gui/src/autoverticalscroller.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_chessclock.cpp: projects/gui/src/chessclock.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_cutechessapp.cpp: projects/gui/src/cutechessapp.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_engineconfigproxymodel.cpp: projects/gui/src/engineconfigproxymodel.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_engineconfigurationdlg.cpp: projects/gui/src/engineconfigurationdlg.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_engineconfigurationmodel.cpp: projects/gui/src/engineconfigurationmodel.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_enginemanagementwidget.cpp: projects/gui/src/enginemanagementwidget.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_engineoptiondelegate.cpp: projects/gui/src/engineoptiondelegate.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_engineoptionmodel.cpp: projects/gui/src/engineoptionmodel.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_engineselectiondlg.cpp: projects/gui/src/engineselectiondlg.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_evalhistory.cpp: projects/gui/src/evalhistory.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_evalwidget.cpp: projects/gui/src/evalwidget.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_gamedatabasedlg.cpp: projects/gui/src/gamedatabasedlg.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_gamedatabasemanager.cpp: projects/gui/src/gamedatabasemanager.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_gamedatabasesearchdlg.cpp: projects/gui/src/gamedatabasesearchdlg.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_gamerepetitionspinbox.cpp: projects/gui/src/gamerepetitionspinbox.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_gamesettingswidget.cpp: projects/gui/src/gamesettingswidget.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_gametabbar.cpp: projects/gui/src/gametabbar.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_gameviewer.cpp: projects/gui/src/gameviewer.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_gamewall.cpp: projects/gui/src/gamewall.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_importprogressdlg.cpp: projects/gui/src/importprogressdlg.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_mainwindow.cpp: projects/gui/src/mainwindow.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_movelist.cpp: projects/gui/src/movelist.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_newgamedlg.cpp: projects/gui/src/newgamedlg.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_newtournamentdialog.cpp: projects/gui/src/newtournamentdialog.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_pairtimecontroldlg.cpp: projects/gui/src/pairtimecontroldlg.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_pathlineedit.cpp: projects/gui/src/pathlineedit.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_pgndatabase.cpp: projects/gui/src/pgndatabase.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_pgndatabasemodel.cpp: projects/gui/src/pgndatabasemodel.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_pgngameentrymodel.cpp: projects/gui/src/pgngameentrymodel.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_pgnimporter.cpp: projects/gui/src/pgnimporter.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_pgntagsmodel.cpp: projects/gui/src/pgntagsmodel.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_plaintextlog.cpp: projects/gui/src/plaintextlog.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_settingsdlg.cpp: projects/gui/src/settingsdlg.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_stringvalidator.cpp: projects/gui/src/stringvalidator.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_threadedtask.cpp: projects/gui/src/threadedtask.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_tilelayout.cpp: projects/gui/src/tilelayout.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_timecontroldlg.cpp: projects/gui/src/timecontroldlg.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_timecontrolwidget.cpp: projects/gui/src/timecontrolwidget.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_tournamentresultsdlg.cpp: projects/gui/src/tournamentresultsdlg.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_tournamentsettingswidget.cpp: projects/gui/src/tournamentsettingswidget.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_boardscene.cpp: projects/gui/src/boardview/boardscene.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_boardview.cpp: projects/gui/src/boardview/boardview.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_graphicspiece.cpp: projects/gui/src/boardview/graphicspiece.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_piecechooser.cpp: projects/gui/src/boardview/piecechooser.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_modeltest.cpp: projects/gui/3rdparty/modeltest/modeltest.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_qcustomplot.cpp: projects/gui/3rdparty/qcustomplot/qcustomplot.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_pgnhighlighter.cpp: projects/gui/components/pgnhighlighter/src/pgnhighlighter.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+ui_settingsdlg.h: projects/gui/ui/settingsdlg.ui
+	$(QT)/bin/uic.exe $< -o $@
+
+ui_engineconfigdlg.h: projects/gui/ui/engineconfigdlg.ui
+	$(QT)/bin/uic.exe $< -o $@
+
+ui_pairtimecontroldlg.h: projects/gui/ui/pairtimecontroldlg.ui
+	$(QT)/bin/uic.exe $< -o $@
+
+ui_timecontroldlg.h: projects/gui/ui/timecontroldlg.ui
+	$(QT)/bin/uic.exe $< -o $@
+
+ui_timecontrolwidget.h: projects/gui/ui/timecontrolwidget.ui
+	$(QT)/bin/uic.exe $< -o $@
+
+ui_engineselectiondlg.h: projects/gui/ui/engineselectiondlg.ui
+	$(QT)/bin/uic.exe $< -o $@
+
+ui_importprogressdlg.h: projects/gui/ui/importprogressdlg.ui
+	$(QT)/bin/uic.exe $< -o $@
+
+ui_gamedatabasesearchdlg.h: projects/gui/ui/gamedatabasesearchdlg.ui
+	$(QT)/bin/uic.exe $< -o $@
+
+ui_tournamentsettingswidget.h: projects/gui/ui/tournamentsettingswidget.ui
+	$(QT)/bin/uic.exe $< -o $@
+
+ui_enginemanagementwidget.h: projects/gui/ui/enginemanagementwidget.ui
+	$(QT)/bin/uic.exe $< -o $@
+
+ui_newgamedlg.h: projects/gui/ui/newgamedlg.ui
+	$(QT)/bin/uic.exe $< -o $@
+
+ui_gamedatabasedlg.h: projects/gui/ui/gamedatabasedlg.ui
+	$(QT)/bin/uic.exe $< -o $@
+
+ui_gamesettingswidget.h: projects/gui/ui/gamesettingswidget.ui
+	$(QT)/bin/uic.exe $< -o $@
+
+ui_newtournamentdlg.h: projects/gui/ui/newtournamentdlg.ui
+	$(QT)/bin/uic.exe $< -o $@
+
+qrc_eco.cpp: projects/lib/res/eco/eco.qrc qm
+	$(QT)/bin/rcc.exe -name eco projects/lib/res/eco/eco.qrc -o $@
+
+qrc_chessboard.cpp: projects/gui/res/chessboard/chessboard.qrc qm
+	$(QT)/bin/rcc.exe -name chessboard projects/gui/res/chessboard/chessboard.qrc -o $@
+
+qrc_icons.cpp: projects/gui/res/icons/icons.qrc qm
+	$(QT)/bin/rcc.exe -name icons projects/gui/res/icons/icons.qrc -o $@
+
+tbprobe.obj: projects/lib/3rdparty/fathom/src/tbprobe.c
+	gcc -std=gnu11 -O2 -Zomf -march=i686 -mstackrealign -c -o $@ $<
+
+pgnhighlighter.obj: projects/gui/components/pgnhighlighter/src/pgnhighlighter.cpp
+	g++ $(CXXFLAGS) -c -o $@ $<

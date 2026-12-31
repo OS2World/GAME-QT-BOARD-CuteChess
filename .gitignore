@@ -81,3 +81,36 @@ CMakeLists.txt.user
 
 # Installation packages
 dist/linux/package
+
+*.obj
+*.s
+*.res
+*.lnk
+*.map
+*.exe
+moc_*
+qrc_*
+ui_*
+compile.log
+resume.cmd
+run_test.cmd
+run.log
+*.moc
+
+# OS/2 build output
+*.obj
+*.exe
+*.log
+*.qm
+moc_*
+qrc_*
+local.cmd
+run_test.cmd
+dist/
+gamedata/*/words
+gamedata/*/dice
+/boards/
+/src/themes/
+/src/lang/
+ui_*.h
+*.moc

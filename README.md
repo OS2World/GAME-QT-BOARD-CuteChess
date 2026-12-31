@@ -1,3 +1,16 @@
+# Cute Chess for ArcaOS and OS/2 (Qt 6)
+
+Chess board and tournament manager. Plays between two people, or against a UCI/Xboard engine you add.
+
+* Original: https://github.com/cutechess/cutechess, version 1.5.1.
+* Licence: GPL-3.0 (COPYING).
+* **Alt+Enter** switches between full screen and window, **Ctrl+X** quits.
+* Needs the `qt6-qtbase`, `qt6-qtbase-gui`, `qt6-qtsvg` and `libcx` packages.
+* Build on ArcaOS with `compile.cmd` (needs `gcc-c++`, `make`, `qt6-qtbase-devel`).
+* Tried only in an ArcaOS virtual machine.
+
+---
+
 # Cute Chess
 
 ![GitHub CI](https://github.com/cutechess/cutechess/workflows/build%20cutechess/badge.svg)
